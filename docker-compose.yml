@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./ecommerce.db
+    volumes:
+      - ./ecommerce.db:/app/ecommerce.db
+    command: python3 -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
